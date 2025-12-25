@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <!-- Шапка -->
+    <header>
+      <div class="container">
+        <div class="header-top">
+          <div class="logo">
+            <i class="fas fa-truck-moving" style="font-size: 40px; color: #ff6900"></i>
+            <div class="logo-text">ФургонПространство</div>
+          </div>
+
+          <ul class="nav-menu">
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">Услуги</a></li>
+            <li><a href="#">Калькулятор</a></li>
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Контакты</a></li>
+          </ul>
+
+          <div class="header-actions">
+            <a href="#" class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">2</span> 
+            </a>
+            <a href="#" class="btn">Войти</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Баннер -->
+    <section class="banner">
+      <div class="container">
+        <h1>Оптимизация грузов внутри фургонного пространства</h1>
+        <p>Максимально эффективное использование пространства вашего фургона для перевозки грузов любой сложности</p>
+        <a href="#" class="btn">Рассчитать стоимость</a>
+      </div>
+    </section>
+
+    <!-- Секция услуг -->
+    <section class="services">
+      <div class="container">
+        <h2 class="section-title">Наши услуги</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-img" style="background-image: url('img/lol.png')"></div>
+            <div class="service-content">
+              <h3 class="service-title">Оптимизация загрузки</h3>
+              <p class="service-description">Профессиональная укладка грузов для максимального использования пространства</p>
+              <div class="service-price">от 100 руб.</div>
+              <a href="#" class="btn">Заказать</a>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-img" style="background-image: url('img/lol-2.png')"></div>
+            <div class="service-content">
+              <h3 class="service-title">Планировка фургона</h3>
+              <p class="service-description">Индивидуальная планировка фургона под ваши конкретные нужды</p>
+              <div class="service-price">от 1 000 руб.</div>
+              <a href="#" class="btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция преимуществ -->
+    <section class="advantages">
+      <div class="container">
+        <h2 class="section-title">Наши преимущества</h2>
+        <div class="advantages-grid">
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-ruler-combined"></i>
+            </div>
+            <h3 class="advantage-title">Точный расчет</h3>
+            <p class="advantage-description">Точный расчет использования пространства с помощью современных технологий</p>
+          </div>
+
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="advantage-title">Безопасность</h3>
+            <p class="advantage-description">Гарантия безопасности груза во время транспортировки</p>
+          </div>
+
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3 class="advantage-title">Экономия времени</h3>
+            <p class="advantage-description">Сокращение времени погрузки и разгрузки до 40%</p>
+          </div>
+
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <h3 class="advantage-title">Экономия средств</h3>
+            <p class="advantage-description">Снижение расходов на транспортировку за счет оптимизации</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция калькулятора -->
+    <section class="calculator">
+      <div class="container">
+        <h2 class="section-title">Калькулятор загрузки</h2>
+        <div class="calculator-container">
+          <h3 class="calculator-title">Рассчитайте оптимальную загрузку вашего фургона</h3>
+          <form id="calculator-form">
+            <div class="form-group">
+              <label for="van-type">Тип фургона:</label>
+              <select id="van-type" class="form-control">
+                <option value="small">Маленький (до 10 м³)</option>
+                <option value="medium">Средний (10-20 м³)</option>
+                <option value="large">Большой (20-30 м³)</option>
+                <option value="xl">Очень большой (30+ м³)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cargo-type">Тип груза:</label>
+              <select id="cargo-type" class="form-control">
+                <option value="standard">Стандартный (коробки, паллеты)</option>
+                <option value="fragile">Хрупкий</option>
+                <option value="irregular">Нестандартной формы</option>
+                <option value="long">Длинномерный</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cargo-volume">Объем груза (м³):</label>
+              <input type="number" id="cargo-volume" class="form-control" min="1" max="100" value="10" />
+            </div>
+
+            <button type="button" class="btn" onclick="calculateLoading()">Рассчитать</button>
+
+            <div class="calculator-result" id="calculator-result">Введите данные для расчета</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>ФургонПространство</h3>
+            <p>Оптимизация грузов внутри фургонного пространства с 2025 года</p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Услуги</h3>
+            <ul class="footer-links">
+              <li><a href="#">Оптимизация загрузки</a></li>
+              <li><a href="#">Планировка фургона</a></li>
+              <li><a href="#">Консультации</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Контакты</h3>
+            <ul class="footer-links">
+              <li><i class="fas fa-phone"></i> +7 (000) 000-00-00</li>
+              <li><i class="fas fa-envelope"></i> info@furgonprostranstvo.ru</li>
+              <li><i class="fas fa-map-marker-alt"></i> Томск где-то</li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Социальные сети</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"><i class="fab fa-vk"></i> ВКонтакте</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-telegram"></i> Telegram</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 ФургонПространство. Все права защищены.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function calculateLoading() {
+        const vanType = document.getElementById("van-type").value;
+        const cargoType = document.getElementById("cargo-type").value;
+        const cargoVolume = parseInt(document.getElementById("cargo-volume").value);
+
+        let vanCapacity = 0;
+        let efficiency = 0;
+
+        // Определяем вместимость фургона
+        switch (vanType) {
+          case "small":
+            vanCapacity = 10;
+            break;
+          case "medium":
+            vanCapacity = 20;
+            break;
+          case "large":
+            vanCapacity = 30;
+            break;
+          case "xl":
+            vanCapacity = 40;
+            break;
+        }
+
+        // Определяем коэффициент эффективности в зависимости от типа груза
+        switch (cargoType) {
+          case "standard":
+            efficiency = 0.85;
+            break;
+          case "fragile":
+            efficiency = 0.75;
+            break;
+          case "irregular":
+            efficiency = 0.65;
+            break;
+          case "long":
+            efficiency = 0.55;
+            break;
+        }
+
+        const maxLoad = vanCapacity * efficiency;
+        const utilization = (cargoVolume / maxLoad) * 100;
+
+        let resultText = "";
+
+        if (cargoVolume <= maxLoad) {
+          resultText = `Ваш груз займет ${utilization.toFixed(1)}% пространства. Оптимальная загрузка!`;
+        } else {
+          resultText = `Ваш груз превышает доступное пространство на ${(cargoVolume - maxLoad).toFixed(1)} м³. Рекомендуем использовать фургон большего размера.`;
+        }
+
+        document.getElementById("calculator-result").textContent = resultText;
+      }
+    </script>
+  </body>
+</html>

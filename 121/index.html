@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ФургонПространство</title>
+    <link rel="stylesheet" href="main.css" />
+    <style>
+      /* Стили для визуального калькулятора */
+      .btn-visual {
+        background: linear-gradient(45deg, #6a11cb, #2575fc);
+        color: white;
+        font-size: 1.1rem;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-visual:hover {
+        background: linear-gradient(45deg, #5a0db5, #1c65e8);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      
+      .modal-large {
+        width: 90%;
+        max-width: 1200px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      
+      .visual-calc-header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+      }
+      
+      .visual-calc-header h2 {
+        color: #333;
+        margin-bottom: 10px;
+      }
+      
+      .visual-calc-container {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 30px;
+        min-height: 600px;
+      }
+      
+      .calc-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+      
+      .van-selection h3,
+      .add-cargo-section h3,
+      .van-info-card h3 {
+        color: #444;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+      }
+      
+      .van-options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .van-option {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .van-option:hover {
+        border-color: #6a11cb;
+        background-color: #f8f9ff;
+      }
+      
+      .van-option.selected {
+        border-color: #6a11cb;
+        background-color: #f0f4ff;
+      }
+      
+      .van-icon {
+        font-size: 2rem;
+        margin-right: 15px;
+      }
+      
+      .van-info {
+        flex: 1;
+      }
+      
+      .van-info strong {
+        display: block;
+        color: #333;
+      }
+      
+      .van-info span {
+        color: #666;
+        font-size: 0.9rem;
+      }
+      
+      .shape-selector {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      
+      .shape-btn {
+        padding: 12px 8px;
+        border: 2px solid #e0e0e0;
+        background: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.85rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+      }
+      
+      .shape-btn.active {
+        border-color: #6a11cb;
+        background-color: #f0f4ff;
+        color: #6a11cb;
+      }
+      
+      .shape-btn i {
+        font-size: 1.2rem;
+      }
+      
+      .cargo-properties {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      
+      .property-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      
+      .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+      
+      .checkbox-label input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+      }
+      
+      .weight-input {
+        flex: 1;
+      }
+      
+      .weight-input label {
+        display: block;
+        color: #555;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+      }
+      
+      .weight-input input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 0.9rem;
+      }
+      
+      .weight-indicator {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        margin-left: 10px;
+        vertical-align: middle;
+      }
+      
+      .weight-light {
+        background-color: #4CAF50;
+      }
+      
+      .weight-medium {
+        background-color: #FF9800;
+      }
+      
+      .weight-heavy {
+        background-color: #F44336;
+      }
+      
+      .dimensions-inputs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      
+      .dimension-input label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #555;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+      }
+      
+      .dimension-input input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 0.9rem;
+      }
+      
+      .btn-add {
+        width: 100%;
+        background: linear-gradient(45deg, #06D6A0, #118AB2);
+        color: white;
+        margin-top: 20px;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-add:hover {
+        background: linear-gradient(45deg, #05c593, #0f7aa1);
+      }
+      
+      .van-info-card {
+        background: #f8f9ff;
+        border-radius: 10px;
+        padding: 20px;
+        border: 1px solid #e0e0e0;
+      }
+      
+      .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #e9ecef;
+        font-size: 0.95rem;
+      }
+      
+      .info-item:last-child {
+        border-bottom: none;
+      }
+      
+      .calc-visualization {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      
+      .van-visualization {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        border: 1px solid #e0e0e0;
+        flex: 1;
+      }
+      
+      .van-3d-view {
+        height: 300px;
+        position: relative;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      
+      .van-outline {
+        width: 80%;
+        height: 80%;
+        border: 3px solid;
+        position: relative;
+        border-radius: 5px;
+        overflow: hidden;
+        background: #f8f9fa;
+      }
+      
+      .van-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        grid-template-rows: repeat(10, 1fr);
+        gap: 1px;
+        opacity: 0.2;
+        pointer-events: none;
+      }
+      
+      .grid-cell {
+        border: 1px dashed #ccc;
+      }
+      
+      .cargo-visual {
+        position: absolute;
+        border-radius: 3px;
+        opacity: 0.8;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.1);
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      
+      .cargo-visual:hover {
+        opacity: 1;
+        transform: scale(1.05);
+        z-index: 10;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      }
+      
+      .cargo-label {
+        font-size: 8px;
+        color: white;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+        text-align: center;
+        font-weight: bold;
+        pointer-events: none;
+      }
+      
+      .cargo-fragile-icon {
+        font-size: 8px;
+        color: white;
+        margin-top: 2px;
+      }
+      
+      .cargo-stacked {
+        border: 2px solid #333;
+      }
+      
+      .van-label {
+        text-align: center;
+        margin-top: 10px;
+      }
+      
+      .van-name {
+        font-weight: bold;
+        color: #333;
+        font-size: 1.1rem;
+      }
+      
+      .van-fill-text {
+        color: #666;
+        font-size: 0.9rem;
+      }
+      
+      .placeholder-visual {
+        text-align: center;
+        color: #666;
+      }
+      
+      .placeholder-visual i {
+        font-size: 4rem;
+        color: #b8b8b8;
+        margin-bottom: 15px;
+      }
+      
+      .visual-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+      
+      .stat-item {
+        display: flex;
+        align-items: center;
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+      }
+      
+      .stat-icon {
+        font-size: 1.5rem;
+        margin-right: 15px;
+      }
+      
+      .stat-value {
+        font-weight: bold;
+        color: #333;
+        font-size: 1.2rem;
+      }
+      
+      .stat-label {
+        color: #666;
+        font-size: 0.9rem;
+      }
+      
+      .cargo-list-section {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        border: 1px solid #e0e0e0;
+      }
+      
+      .cargo-list-section h3 {
+        color: #444;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .cargo-count {
+        color: #666;
+        font-size: 0.9em;
+      }
+      
+      .cargo-list {
+        max-height: 300px;
+        overflow-y: auto;
+        margin-bottom: 20px;
+      }
+      
+      .empty-list {
+        text-align: center;
+        padding: 40px 20px;
+        color: #999;
+      }
+      
+      .empty-list i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        opacity: 0.5;
+      }
+      
+      .cargo-item {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        margin-bottom: 10px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+      }
+      
+      .cargo-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        margin-right: 15px;
+        position: relative;
+      }
+      
+      .cargo-info {
+        flex: 1;
+      }
+      
+      .cargo-name {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      
+      .cargo-details {
+        color: #666;
+        font-size: 0.9rem;
+      }
+      
+      .fragile-badge {
+        background-color: #FFC107;
+        color: #333;
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-radius: 10px;
+        font-weight: bold;
+      }
+      
+      .weight-badge {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+      
+      .btn-small {
+        padding: 5px 10px;
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      
+      .btn-small:hover {
+        background: #ff5252;
+      }
+      
+      .action-buttons {
+        display: flex;
+        gap: 15px;
+      }
+      
+      .action-buttons .btn {
+        flex: 1;
+        padding: 12px;
+        font-size: 0.95rem;
+      }
+      
+      .cargo-layers {
+        display: flex;
+        gap: 5px;
+        margin-top: 10px;
+      }
+      
+      .layer-indicator {
+        width: 15px;
+        height: 15px;
+        border-radius: 3px;
+        border: 1px solid #333;
+      }
+      
+      @media (max-width: 992px) {
+        .visual-calc-container {
+          grid-template-columns: 1fr;
+        }
+        
+        .modal-large {
+          width: 95%;
+        }
+        
+        .dimensions-inputs {
+          grid-template-columns: 1fr;
+        }
+        
+        .shape-selector {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .visual-stats {
+          grid-template-columns: 1fr;
+        }
+        
+        .action-buttons {
+          flex-direction: column;
+        }
+        
+        .property-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Шапка -->
+    <header>
+      <div class="container">
+        <div class="header-top">
+          <div class="logo">
+            <i class="fas fa-truck-moving" style="font-size: 40px; color: #ff6900"></i>
+            <div class="logo-text">ФургонПространство</div>
+          </div>
+
+          <ul class="nav-menu">
+            <li><a href="#">Главная</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#calculator">Калькулятор</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+
+          <div class="header-actions">
+            <a href="#" class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">2</span>
+            </a>
+            <a href="#" class="btn" id="open-login-btn">Войти</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Баннер -->
+    <section class="banner">
+      <div class="container">
+        <h1>Оптимизация грузов внутри фургонного пространства</h1>
+        <p>Максимально эффективное использование пространства вашего фургона для перевозки грузов любой сложности</p>
+        <a href="#" class="btn">Рассчитать стоимость</a>
+      </div>
+    </section>
+
+    <!-- Секция услуг -->
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="section-title">Наши услуги</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-img" style="background-image: url('img/lol.png')"></div>
+            <div class="service-content">
+              <h3 class="service-title">Оптимизация загрузки</h3>
+              <p class="service-description">Профессиональная укладка грузов для максимального использования пространства</p>
+              <div class="service-price">от 5 000 руб.</div>
+              <a href="#" class="btn">Заказать</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img" style="background-image: url('img/lol-1.png')"></div>
+            <div class="service-content">
+              <h3 class="service-title">Системы крепления</h3>
+              <p class="service-description">Установка профессиональных систем крепления грузов любого типа</p>
+              <div class="service-price">от 8 000 руб.</div>
+              <a href="#" class="btn">Заказать</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img" style="background-image: url('img/lol-2.png')"></div>
+            <div class="service-content">
+              <h3 class="service-title">Планировка фургона</h3>
+              <p class="service-description">Индивидуальная планировка фургона под ваши конкретные нужды</p>
+              <div class="service-price">от 12 000 руб.</div>
+              <a href="#" class="btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция преимуществ -->
+    <section class="advantages" id="about">
+      <div class="container">
+        <h2 class="section-title">Наши преимущества</h2>
+        <div class="advantages-grid">
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-ruler-combined"></i>
+            </div>
+            <h3 class="advantage-title">Точный расчет</h3>
+            <p class="advantage-description">Точный расчет использования пространства с помощью современных технологий</p>
+          </div>
+
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="advantage-title">Безопасность</h3>
+            <p class="advantage-description">Гарантия безопасности груза во время транспортировки</p>
+          </div>
+
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3 class="advantage-title">Экономия времени</h3>
+            <p class="advantage-description">Сокращение времени погрузки и разгрузки до 40%</p>
+          </div>
+
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <h3 class="advantage-title">Экономия средств</h3>
+            <p class="advantage-description">Снижение расходов на транспортировку за счет оптимизации</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция калькулятора -->
+    <section class="calculator" id="calculator">
+      <div class="container">
+        <h2 class="section-title">Калькулятор загрузки</h2>
+        <div class="calculator-container">
+          <h3 class="calculator-title">Рассчитайте оптимальную загрузку вашего фургона</h3>
+          <form id="calculator-form">
+            <div class="form-group">
+              <label for="van-type">Тип фургона:</label>
+              <select id="van-type" class="form-control">
+                <option value="small">Маленький (багажник автомобиля)</option>
+                <option value="medium">Средний (фургон 3.6×1.9×1.9 м)</option>
+                <option value="large">Большой (фургон 13.6×2.45×2.7 м)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cargo-type">Тип груза:</label>
+              <select id="cargo-type" class="form-control">
+                <option value="standard">Стандартный (коробки, паллеты)</option>
+                <option value="fragile">Хрупкий</option>
+                <option value="irregular">Нестандартной формы</option>
+                <option value="long">Длинномерный</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cargo-volume">Объем груза (м³):</label>
+              <input type="number" id="cargo-volume" class="form-control" min="1" max="100" value="10" />
+            </div>
+
+            <button type="button" class="btn" onclick="calculateLoading()">Рассчитать</button>
+
+            <div class="calculator-result" id="calculator-result">Введите данные для расчета</div>
+          </form>
+        </div>
+        
+        <!-- КНОПКА ДЛЯ ОТКРЫТИЯ ВИЗУАЛЬНОГО КАЛЬКУЛЯТОРА -->
+        <div style="text-align: center; margin-top: 40px;">
+          <button class="btn btn-visual" id="open-visual-calc-btn">
+            <i class="fas fa-cube"></i> Открыть калькулятор с визуализацией
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contacts">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>ФургонПространство</h3>
+            <p>Оптимизация грузов внутри фургонного пространства с 2015 года</p>
+          </div>
+          <div class="footer-column">
+            <h3>Услуги</h3>
+            <ul class="footer-links">
+              <li><a href="#">Оптимизация загрузки</a></li>
+              <li><a href="#">Системы крепления</a></li>
+              <li><a href="#">Планировка фургона</a></li>
+              <li><a href="#">Консультации</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Контакты</h3>
+            <ul class="footer-links">
+              <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+              <li><i class="fas fa-envelope"></i> info@furgonprostranstvo.ru</li>
+              <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Транспортная, 15</li>
+            </ul>
+          </div>
+          <p>&copy; 2023 ФургонПространство. Все права защищены.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ -->
+    <div class="modal-overlay" id="auth-modal">
+      <div class="modal-window">
+        <span class="close-modal">&times;</span>
+        
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="switchTab('login')">Вход</div>
+          <div class="auth-tab" onclick="switchTab('register')">Регистрация</div>
+        </div>
+    
+        <form id="login-form" class="auth-form active">
+          <h3>С возвращением!</h3>
+          <div class="form-group">
+            <label>Логин или Email</label>
+            <input type="text" class="form-control" placeholder="Введите логин">
+          </div>
+          <div class="form-group">
+            <label>Пароль</label>
+            <input type="password" class="form-control" placeholder="Введите пароль">
+          </div>
+          <button type="submit" class="btn full-width">Войти</button>
+        </form>
+    
+        <form id="register-form" class="auth-form">
+          <h3>Создание аккаунта</h3>
+          <div class="form-group">
+            <label>Придумайте логин</label>
+            <input type="text" class="form-control" placeholder="Ваш логин">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-control" placeholder="Ваш email">
+          </div>
+          <div class="form-group">
+            <label>Пароль</label>
+            <input type="password" class="form-control" placeholder="Придумайте пароль">
+          </div>
+          <button type="submit" class="btn full-width">Зарегистрироваться</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВИЗУАЛЬНОГО КАЛЬКУЛЯТОРА -->
+    <div class="modal-overlay" id="visual-calc-modal">
+      <div class="modal-window modal-large">
+        <span class="close-modal" onclick="closeVisualCalc()">&times;</span>
+        
+        <div class="visual-calc-header">
+          <h2><i class="fas fa-cube"></i> Калькулятор загрузки с визуализацией</h2>
+          <p>Добавляйте грузы и оптимизируйте загрузку вашего фургона</p>
+        </div>
+        
+        <div class="visual-calc-container">
+          <div class="calc-controls">
+            <div class="van-selection">
+              <h3>Выберите фургон</h3>
+              <div class="van-options">
+                <div class="van-option" data-size="small" onclick="selectVan('small')">
+                  <div class="van-icon">🚗</div>
+                  <div class="van-info">
+                    <strong>Маленький</strong>
+                    <span>Багажник автомобиля</span>
+                  </div>
+                </div>
+                
+                <div class="van-option" data-size="medium" onclick="selectVan('medium')">
+                  <div class="van-icon">🚐</div>
+                  <div class="van-info">
+                    <strong>Средний</strong>
+                    <span>Фургон 3.6×1.9×1.9 м</span>
+                  </div>
+                </div>
+                
+                <div class="van-option" data-size="large" onclick="selectVan('large')">
+                  <div class="van-icon">🚛</div>
+                  <div class="van-info">
+                    <strong>Большой</strong>
+                    <span>Фургон 13.6×2.45×2.7 м</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="add-cargo-section">
+              <h3>Добавить груз</h3>
+              
+              <div class="shape-selector">
+                <button class="shape-btn active" data-shape="rectangle" onclick="selectShape('rectangle')">
+                  <i class="fas fa-square-full"></i> Прямоугольник
+                </button>
+                <button class="shape-btn" data-shape="square" onclick="selectShape('square')">
+                  <i class="fas fa-square"></i> Квадрат
+                </button>
+                <button class="shape-btn" data-shape="cylinder" onclick="selectShape('cylinder')">
+                  <i class="fas fa-circle"></i> Цилиндр
+                </button>
+                <button class="shape-btn" data-shape="sphere" onclick="selectShape('sphere')">
+                  <i class="fas fa-basketball-ball"></i> Шар
+                </button>
+                <button class="shape-btn" data-shape="irregular" onclick="selectShape('irregular')">
+                  <i class="fas fa-shapes"></i> Нестандартный
+                </button>
+              </div>
+              
+              <div class="cargo-properties">
+                <div class="form-group">
+                  <label>Название груза</label>
+                  <input type="text" id="cargo-name" class="form-control" placeholder="Коробка, паллет и т.д." value="Коробка">
+                </div>
+                
+                <div class="dimensions-inputs">
+                  <div class="dimension-input">
+                    <label><i class="fas fa-ruler-vertical"></i> Длина (см)</label>
+                    <input type="number" id="cargo-length" class="form-control" min="1" max="2000" value="60" oninput="validateDimensions()">
+                  </div>
+                  
+                  <div class="dimension-input">
+                    <label><i class="fas fa-ruler-horizontal"></i> Ширина (см)</label>
+                    <input type="number" id="cargo-width" class="form-control" min="1" max="2000" value="40" oninput="validateDimensions()">
+                  </div>
+                  
+                  <div class="dimension-input">
+                    <label><i class="fas fa-arrows-alt-v"></i> Высота (см)</label>
+                    <input type="number" id="cargo-height" class="form-control" min="1" max="2000" value="50" oninput="validateDimensions()">
+                  </div>
+                </div>
+                
+                <div class="property-row">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="cargo-fragile">
+                    <i class="fas fa-exclamation-triangle" style="color: #FFC107;"></i> Хрупкий
+                  </label>
+                  
+                  <div class="weight-input">
+                    <label><i class="fas fa-weight-hanging"></i> Вес (кг)</label>
+                    <input type="number" id="cargo-weight" class="form-control" min="0" max="1000" value="5" oninput="updateWeightIndicator()">
+                    <span id="weight-indicator" class="weight-indicator weight-light"></span>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label>Количество</label>
+                  <input type="number" id="cargo-quantity" class="form-control" min="1" max="100" value="1">
+                </div>
+              </div>
+              
+              <button class="btn btn-add" onclick="addCargo()">
+                <i class="fas fa-plus-circle"></i> Добавить груз
+              </button>
+            </div>
+            
+            <div class="van-info-card">
+              <h3>Информация о фургоне</h3>
+              <div class="info-item">
+                <span>Тип:</span>
+                <span id="current-van-type">Не выбран</span>
+              </div>
+              <div class="info-item">
+                <span>Размеры:</span>
+                <span id="current-van-dimensions">0×0×0 м</span>
+              </div>
+              <div class="info-item">
+                <span>Объем:</span>
+                <span id="current-van-volume">0 м³</span>
+              </div>
+              <div class="info-item">
+                <span>Загружено:</span>
+                <span id="loaded-volume">0 м³ (0%)</span>
+              </div>
+              <div class="info-item">
+                <span>Свободно:</span>
+                <span id="free-volume">0 м³</span>
+              </div>
+              <div class="info-item">
+                <span>Общий вес:</span>
+                <span id="total-weight">0 кг</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="calc-visualization">
+            <div class="van-visualization">
+              <div class="van-3d-view" id="van-3d-view">
+                <div class="placeholder-visual">
+                  <i class="fas fa-truck-moving"></i>
+                  <p>Выберите фургон и добавьте грузы</p>
+                </div>
+              </div>
+              
+              <div class="visual-stats">
+                <div class="stat-item">
+                  <div class="stat-icon">📦</div>
+                  <div class="stat-info">
+                    <div class="stat-value" id="total-cargo-count">0</div>
+                    <div class="stat-label">Грузов</div>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-icon">📐</div>
+                  <div class="stat-info">
+                    <div class="stat-value" id="total-volume">0 м³</div>
+                    <div class="stat-label">Общий объем</div>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-icon">⚡</div>
+                  <div class="stat-info">
+                    <div class="stat-value" id="efficiency">0%</div>
+                    <div class="stat-label">Эффективность</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="cargo-list-section">
+              <h3>Добавленные грузы <span class="cargo-count">(0)</span></h3>
+              <div class="cargo-list" id="cargo-list">
+                <div class="empty-list">
+                  <i class="fas fa-box-open"></i>
+                  <p>Грузы еще не добавлены</p>
+                </div>
+              </div>
+              
+              <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="clearAllCargo()">
+                  <i class="fas fa-trash"></i> Очистить все
+                </button>
+                <button class="btn btn-primary" onclick="calculateOptimization()">
+                  <i class="fas fa-calculator"></i> Оптимизировать загрузку
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // === 1. Функция Калькулятора (Ваша старая) ===
+      function calculateLoading() {
+        const vanType = document.getElementById("van-type").value;
+        const cargoType = document.getElementById("cargo-type").value;
+        const cargoVolume = parseInt(document.getElementById("cargo-volume").value);
+
+        let vanCapacity = 0;
+        let efficiency = 0;
+
+        switch (vanType) {
+          case "small": vanCapacity = 10; break;
+          case "medium": vanCapacity = 20; break;
+          case "large": vanCapacity = 30; break;
+          case "xl": vanCapacity = 40; break;
+        }
+
+        switch (cargoType) {
+          case "standard": efficiency = 0.85; break;
+          case "fragile": efficiency = 0.75; break;
+          case "irregular": efficiency = 0.65; break;
+          case "long": efficiency = 0.55; break;
+        }
+
+        const maxLoad = vanCapacity * efficiency;
+        const utilization = (cargoVolume / maxLoad) * 100;
+
+        let resultText = "";
+        if (cargoVolume <= maxLoad) {
+          resultText = `Ваш груз займет ${utilization.toFixed(1)}% пространства. Оптимальная загрузка!`;
+        } else {
+          resultText = `Ваш груз превышает доступное пространство на ${(cargoVolume - maxLoad).toFixed(1)} м³. Рекомендуем использовать фургон большего размера.`;
+        }
+        document.getElementById("calculator-result").textContent = resultText;
+      }
+
+      // === 2. Логика Модального окна авторизации ===
+      document.addEventListener('DOMContentLoaded', function() {
+          const modal = document.getElementById("auth-modal");
+          const openBtn = document.getElementById("open-login-btn");
+          const closeBtn = document.querySelector(".close-modal");
+
+          if(openBtn) {
+              openBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                modal.classList.add("open");
+              });
+          }
+
+          if(closeBtn) {
+              closeBtn.addEventListener("click", function() {
+                modal.classList.remove("open");
+              });
+          }
+
+          window.addEventListener("click", function(e) {
+            if (e.target == modal) {
+              modal.classList.remove("open");
+            }
+          });
+      });
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+
+        if (tabName === 'login') {
+            document.querySelectorAll('.auth-tab')[0].classList.add('active');
+            document.getElementById('login-form').classList.add('active');
+        } else {
+            document.querySelectorAll('.auth-tab')[1].classList.add('active');
+            document.getElementById('register-form').classList.add('active');
+        }
+      }
+    </script>
+    
+    <script>
+      // === 3. Система пользователей и личный кабинет ===
+      class UserManager {
+          constructor() {
+              this.users = JSON.parse(localStorage.getItem('furgon_users')) || [];
+              this.currentUser = JSON.parse(localStorage.getItem('furgon_currentUser')) || null;
+          }
+          
+          register(userData) {
+              if (this.users.find(user => user.login === userData.login)) {
+                  return { success: false, message: 'Пользователь с таким логином уже существует' };
+              }
+              
+              if (this.users.find(user => user.email === userData.email)) {
+                  return { success: false, message: 'Пользователь с таким email уже существует' };
+              }
+              
+              const newUser = {
+                  id: this.generateId(),
+                  ...userData,
+                  registrationDate: new Date().toISOString(),
+                  loginCount: 0,
+                  lastLogin: null,
+                  calcUsage: 0,
+                  orders: []
+              };
+              
+              this.users.push(newUser);
+              this.saveUsers();
+              
+              return { success: true, user: newUser };
+          }
+          
+          login(login, password) {
+              const user = this.users.find(u => 
+                  (u.login === login || u.email === login) && u.password === password
+              );
+              
+              if (user) {
+                  user.loginCount++;
+                  user.lastLogin = new Date().toISOString();
+                  this.saveUsers();
+                  
+                  this.currentUser = user;
+                  localStorage.setItem('furgon_currentUser', JSON.stringify(user));
+                  
+                  return { success: true, user };
+              } else {
+                  return { success: false, message: 'Неверный логин/email или пароль' };
+              }
+          }
+          
+          logout() {
+              this.currentUser = null;
+              localStorage.removeItem('furgon_currentUser');
+          }
+          
+          incrementCalcUsage() {
+              if (this.currentUser) {
+                  this.currentUser.calcUsage = (this.currentUser.calcUsage || 0) + 1;
+                  const userIndex = this.users.findIndex(u => u.id === this.currentUser.id);
+                  if (userIndex !== -1) {
+                      this.users[userIndex] = this.currentUser;
+                      this.saveUsers();
+                      localStorage.setItem('furgon_currentUser', JSON.stringify(this.currentUser));
+                  }
+              }
+          }
+          
+          generateId() {
+              return Date.now().toString(36) + Math.random().toString(36).substr(2);
+          }
+          
+          saveUsers() {
+              localStorage.setItem('furgon_users', JSON.stringify(this.users));
+          }
+      }
+
+      const userManager = new UserManager();
+
+      function showNotification(message, type) {
+          let notification = document.getElementById('notification');
+          if (!notification) {
+              notification = document.createElement('div');
+              notification.id = 'notification';
+              notification.className = 'notification';
+              document.body.appendChild(notification);
+          }
+          
+          notification.textContent = message;
+          notification.className = `notification ${type}`;
+          notification.style.display = 'block';
+          
+          setTimeout(() => {
+              notification.style.display = 'none';
+          }, 3000);
+      }
+
+      const originalCalculateLoading = calculateLoading;
+      calculateLoading = function() {
+          userManager.incrementCalcUsage();
+          originalCalculateLoading();
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+          document.getElementById('login-form').addEventListener('submit', function(e) {
+              e.preventDefault();
+              
+              const loginInput = this.querySelector('input[type="text"]');
+              const passwordInput = this.querySelector('input[type="password"]');
+              
+              const login = loginInput.value;
+              const password = passwordInput.value;
+              
+              const result = userManager.login(login, password);
+              
+              if (result.success) {
+                  showNotification('Вход выполнен успешно!', 'success');
+                  document.getElementById('auth-modal').classList.remove('open');
+              } else {
+                  showNotification(result.message, 'error');
+              }
+          });
+
+          document.getElementById('register-form').addEventListener('submit', function(e) {
+              e.preventDefault();
+              
+              const inputs = this.querySelectorAll('input');
+              const login = inputs[0].value;
+              const email = inputs[1].value;
+              const password = inputs[2].value;
+              
+              const result = userManager.register({
+                  login,
+                  email,
+                  password
+              });
+              
+              if (result.success) {
+                  showNotification('Регистрация прошла успешно!', 'success');
+                  this.reset();
+                  switchTab('login');
+              } else {
+                  showNotification(result.message, 'error');
+              }
+          });
+      });
+
+      const accountStyles = `
+          <style>
+              .notification {
+                  position: fixed;
+                  top: 20px;
+                  right: 20px;
+                  padding: 15px 20px;
+                  border-radius: 5px;
+                  color: white;
+                  font-weight: 500;
+                  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                  z-index: 10000;
+                  display: none;
+              }
+              
+              .notification.success {
+                  background: #28a745;
+              }
+              
+              .notification.error {
+                  background: #dc3545;
+              }
+              
+              .notification.warning {
+                  background: #ffc107;
+                  color: #333;
+              }
+          </style>
+      `;
+      document.head.insertAdjacentHTML('beforeend', accountStyles);
+    </script>
+
+    <script>
+      // === 4. ВИЗУАЛЬНЫЙ КАЛЬКУЛЯТОР С РАСПРЕДЕЛЕНИЕМ ГРУЗОВ ===
+      
+      // Данные о фургонах (размеры в миллиметрах, переводим в см)
+      const vanData = {
+        small: { 
+          name: "Маленький", 
+          // Багажник автомобиля (примерно 150×100×60 см)
+          length: 150,  // см
+          width: 100,   // см
+          height: 60,   // см
+          color: "#4CAF50",
+          maxLayers: 2  // Для багажника - максимум 2 слоя
+        },
+        medium: { 
+          name: "Средний", 
+          // Фургон 3631×1860×1927 мм (3.631×1.860×1.927 м)
+          length: 363.1,  // см
+          width: 186.0,   // см
+          height: 192.7,  // см
+          color: "#2196F3",
+          maxLayers: 4
+        },
+        large: { 
+          name: "Большой", 
+          // Фургон 13.6×2.45×2.7 м (среднее значение высоты)
+          length: 1360,  // см
+          width: 245,    // см
+          height: 270,   // см
+          color: "#FF9800",
+          maxLayers: 5
+        }
+      };
+
+      // Хранилище данных
+      let visualCargoList = [];
+      let selectedVanType = null;
+      let selectedShape = 'rectangle';
+      let cargoPositions = {}; // Для отслеживания занятых позиций
+      let cargoCounter = 1;
+      let cellSize = 10; // Начальный размер клетки в см
+
+      // Открытие/закрытие модального окна
+      document.addEventListener('DOMContentLoaded', function() {
+        const openBtn = document.getElementById('open-visual-calc-btn');
+        const modal = document.getElementById('visual-calc-modal');
+        
+        if (openBtn && modal) {
+          openBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            modal.classList.add('open');
+            resetVisualCalculator();
+          });
+        }
+        
+        window.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            closeVisualCalc();
+          }
+        });
+        
+        // Инициализация индикатора веса
+        updateWeightIndicator();
+      });
+
+      function closeVisualCalc() {
+        document.getElementById('visual-calc-modal').classList.remove('open');
+      }
+
+      // Выбор формы груза
+      function selectShape(shape) {
+        selectedShape = shape;
+        document.querySelectorAll('.shape-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        document.querySelector(`.shape-btn[data-shape="${shape}"]`).classList.add('active');
+        
+        // Автозаполнение размеров для некоторых форм
+        if (shape === 'square') {
+          document.getElementById('cargo-width').value = document.getElementById('cargo-length').value;
+          document.getElementById('cargo-height').value = document.getElementById('cargo-length').value;
+        } else if (shape === 'sphere') {
+          document.getElementById('cargo-width').value = document.getElementById('cargo-length').value;
+          document.getElementById('cargo-height').value = document.getElementById('cargo-length').value;
+        } else if (shape === 'cylinder') {
+          document.getElementById('cargo-width').value = document.getElementById('cargo-length').value;
+        }
+        
+        validateDimensions();
+      }
+
+      // Валидация размеров груза
+      function validateDimensions() {
+        if (!selectedVanType) return;
+        
+        const van = vanData[selectedVanType];
+        const length = parseFloat(document.getElementById('cargo-length').value) || 0;
+        const width = parseFloat(document.getElementById('cargo-width').value) || 0;
+        const height = parseFloat(document.getElementById('cargo-height').value) || 0;
+        
+        // Проверяем, не превышает ли груз размеры фургона
+        if (length > van.length || width > van.width || height > van.height) {
+          showNotification('Груз превышает размеры фургона по одному из измерений!', 'error');
+        }
+      }
+
+      // Обновление индикатора веса
+      function updateWeightIndicator() {
+        const weight = parseFloat(document.getElementById('cargo-weight').value) || 0;
+        const indicator = document.getElementById('weight-indicator');
+        
+        indicator.className = 'weight-indicator';
+        if (weight < 10) {
+          indicator.classList.add('weight-light');
+        } else if (weight < 20) {
+          indicator.classList.add('weight-medium');
+        } else {
+          indicator.classList.add('weight-heavy');
+        }
+      }
+
+      // Рассчитываем размер клетки сетки в зависимости от размеров фургона
+      function calculateCellSize(van) {
+        // Используем минимальный размер для более точного размещения
+        const minDimension = Math.min(van.length, van.width);
+        // Размер клетки от 5 до 20 см в зависимости от размера фургона
+        cellSize = Math.max(5, Math.min(20, Math.floor(minDimension / 20)));
+        return cellSize;
+      }
+
+      // Выбор фургона
+      function selectVan(vanType) {
+        selectedVanType = vanType;
+        const van = vanData[vanType];
+        
+        // Рассчитываем размер клетки
+        cellSize = calculateCellSize(van);
+        
+        // Рассчитываем объем фургона
+        const volume = (van.length * van.width * van.height) / 1000000; // м³
+        
+        document.querySelectorAll('.van-option').forEach(option => {
+          option.classList.remove('selected');
+        });
+        document.querySelector(`.van-option[data-size="${vanType}"]`).classList.add('selected');
+        
+        document.getElementById('current-van-type').textContent = van.name;
+        document.getElementById('current-van-dimensions').textContent = 
+          `${(van.length/100).toFixed(1)}×${(van.width/100).toFixed(1)}×${(van.height/100).toFixed(1)} м`;
+        document.getElementById('current-van-volume').textContent = volume.toFixed(2) + ' м³';
+        document.getElementById('free-volume').textContent = volume.toFixed(2) + ' м³';
+        
+        // Инициализация позиций
+        initCargoPositions(van);
+        
+        // Обновляем максимальные значения для размеров груза
+        document.getElementById('cargo-length').max = van.length;
+        document.getElementById('cargo-width').max = van.width;
+        document.getElementById('cargo-height').max = van.height;
+        
+        updateVanVisualization();
+        updateStats();
+      }
+
+      // Инициализация структуры позиций
+      function initCargoPositions(van) {
+        cargoPositions = {};
+        const gridCols = Math.ceil(van.width / cellSize);
+        const gridRows = Math.ceil(van.length / cellSize); // Длина = количество строк
+        
+        for (let layer = 0; layer < van.maxLayers; layer++) {
+          cargoPositions[layer] = {};
+          for (let row = 0; row < gridRows; row++) {
+            cargoPositions[layer][row] = {};
+            for (let col = 0; col < gridCols; col++) {
+              cargoPositions[layer][row][col] = null;
+            }
+          }
+        }
+      }
+
+      // Определение категории веса
+      function getWeightCategory(weight) {
+        if (weight < 10) return 'light';
+        if (weight < 20) return 'medium';
+        return 'heavy';
+      }
+
+      // Получение цвета по категории веса
+      function getWeightColor(category) {
+        switch(category) {
+          case 'light': return '#4CAF50';
+          case 'medium': return '#FF9800';
+          case 'heavy': return '#F44336';
+          default: return '#9E9E9E';
+        }
+      }
+
+      // Проверка возможности размещения груза
+      function canPlaceCargo(layer, startRow, startCol, rowsNeeded, colsNeeded, isFragile, isIrregular) {
+        if (!selectedVanType) return false;
+        
+        const van = vanData[selectedVanType];
+        const gridRows = Math.ceil(van.length / cellSize);
+        const gridCols = Math.ceil(van.width / cellSize);
+        
+        // Проверка границ
+        if (startRow + rowsNeeded > gridRows || startCol + colsNeeded > gridCols) {
+          return false;
+        }
+        
+        // Для нестандартной формы - проверяем только нижний слой
+        if (isIrregular && layer > 0) return false;
+        
+        // Для хрупкого груза - проверяем, что сверху ничего не будет ставиться
+        // Груз помечается как "защищенный сверху"
+        if (isFragile) {
+          // На хрупкий груз нельзя ставить другие грузы
+          // При размещении хрупкого груза мы не можем размещать что-либо сверху него
+        }
+        
+        // Проверка занятости позиций
+        for (let r = startRow; r < startRow + rowsNeeded; r++) {
+          for (let c = startCol; c < startCol + colsNeeded; c++) {
+            if (cargoPositions[layer][r][c] !== null) {
+              return false;
+            }
+          }
+        }
+        
+        // Если это хрупкий груз, проверяем, нет ли под ним другого хрупкого груза
+        if (isFragile && layer > 0) {
+          for (let r = startRow; r < startRow + rowsNeeded; r++) {
+            for (let c = startCol; c < startCol + colsNeeded; c++) {
+              // Проверяем позицию под текущей
+              const cargoBelow = cargoPositions[layer - 1][r][c];
+              if (cargoBelow) {
+                const cargoBelowData = visualCargoList.find(c => c.id === cargoBelow);
+                if (cargoBelowData && cargoBelowData.fragile) {
+                  return false; // Нельзя ставить хрупкий груз на хрупкий
+                }
+              }
+            }
+          }
+        }
+        
+        return true;
+      }
+
+      // Проверка возможности поставить груз на хрупкий
+      function canPlaceAboveFragile(layer, startRow, startCol, rowsNeeded, colsNeeded) {
+        if (layer === 0) return true; // На нижнем слое нет грузов под ним
+        
+        for (let r = startRow; r < startRow + rowsNeeded; r++) {
+          for (let c = startCol; c < startCol + colsNeeded; c++) {
+            const cargoBelow = cargoPositions[layer - 1][r][c];
+            if (cargoBelow) {
+              const cargoBelowData = visualCargoList.find(c => c.id === cargoBelow);
+              if (cargoBelowData && cargoBelowData.fragile) {
+                return false; // Нельзя ставить на хрупкий груз
+              }
+            }
+          }
+        }
+        return true;
+      }
+
+      // Алгоритм размещения грузов
+      function findPositionForCargo(cargo) {
+        if (!selectedVanType) return null;
+        
+        const van = vanData[selectedVanType];
+        const weightCategory = getWeightCategory(cargo.weight);
+        const isFragile = cargo.fragile;
+        const isIrregular = cargo.shape === 'irregular';
+        
+        // Рассчитываем размер в клетках сетки
+        const rowsNeeded = Math.max(1, Math.ceil(cargo.length / cellSize)); // Длина груза = строки
+        const colsNeeded = Math.max(1, Math.ceil(cargo.width / cellSize));  // Ширина груза = колонки
+        
+        // Определяем приоритетные слои в зависимости от веса
+        let layerOrder = [];
+        
+        switch(weightCategory) {
+          case 'heavy':
+            // Тяжелые грузы - только нижний слой
+            layerOrder = [0];
+            break;
+          case 'medium':
+            // Средние грузы - сначала нижний слой, потом второй
+            layerOrder = [0, 1];
+            break;
+          case 'light':
+            // Легкие грузы - можно на любой слой, кроме тех, где под ним хрупкий груз
+            layerOrder = Array.from({length: van.maxLayers}, (_, i) => i);
+            break;
+        }
+        
+        // Ищем позицию по алгоритму
+        for (let layer of layerOrder) {
+          // Для тяжелых грузов на нижнем слое начинаем поиск снизу
+          if (weightCategory === 'heavy' && layer === 0) {
+            const gridRows = Math.ceil(van.length / cellSize);
+            for (let row = gridRows - rowsNeeded; row >= 0; row--) {
+              for (let col = 0; col <= Math.ceil(van.width / cellSize) - colsNeeded; col++) {
+                if (canPlaceCargo(layer, row, col, rowsNeeded, colsNeeded, isFragile, isIrregular)) {
+                  if (!isFragile || canPlaceAboveFragile(layer, row, col, rowsNeeded, colsNeeded)) {
+                    return { layer, row, col, rowsNeeded, colsNeeded };
+                  }
+                }
+              }
+            }
+          } else {
+            // Для остальных - стандартный поиск
+            const gridRows = Math.ceil(van.length / cellSize);
+            const gridCols = Math.ceil(van.width / cellSize);
+            
+            for (let row = 0; row <= gridRows - rowsNeeded; row++) {
+              for (let col = 0; col <= gridCols - colsNeeded; col++) {
+                if (canPlaceCargo(layer, row, col, rowsNeeded, colsNeeded, isFragile, isIrregular)) {
+                  // Проверяем, можно ли ставить на хрупкий груз
+                  if (!isFragile || canPlaceAboveFragile(layer, row, col, rowsNeeded, colsNeeded)) {
+                    return { layer, row, col, rowsNeeded, colsNeeded };
+                  }
+                }
+              }
+            }
+          }
+        }
+        
+        return null;
+      }
+
+      // Размещение груза на найденной позиции
+      function placeCargo(cargo, position) {
+        if (!position) return false;
+        
+        const { layer, row, col, rowsNeeded, colsNeeded } = position;
+        
+        // Занимаем позиции
+        for (let r = row; r < row + rowsNeeded; r++) {
+          for (let c = col; c < col + colsNeeded; c++) {
+            cargoPositions[layer][r][c] = cargo.id;
+          }
+        }
+        
+        // Рассчитываем визуальные координаты
+        const van = vanData[selectedVanType];
+        const gridRows = Math.ceil(van.length / cellSize);
+        const gridCols = Math.ceil(van.width / cellSize);
+        
+        const cellWidth = 100 / gridCols;
+        const cellHeight = 100 / gridRows;
+        
+        cargo.position = {
+          layer: layer,
+          left: col * cellWidth,
+          top: (gridRows - row - rowsNeeded) * cellHeight,
+          width: colsNeeded * cellWidth,
+          height: rowsNeeded * cellHeight,
+          zIndex: layer * 10
+        };
+        
+        return true;
+      }
+
+      // Добавление груза
+      function addCargo() {
+        console.log("Функция addCargo вызвана");
+        
+        if (!selectedVanType) {
+          showNotification('Сначала выберите фургон!', 'error');
+          return;
+        }
+        
+        // Получаем данные груза
+        const van = vanData[selectedVanType];
+        const name = document.getElementById('cargo-name').value || 'Груз';
+        let length = parseFloat(document.getElementById('cargo-length').value) || 0;
+        let width = parseFloat(document.getElementById('cargo-width').value) || 0;
+        let height = parseFloat(document.getElementById('cargo-height').value) || 0;
+        const weight = parseFloat(document.getElementById('cargo-weight').value) || 5;
+        const fragile = document.getElementById('cargo-fragile').checked;
+        const quantity = parseInt(document.getElementById('cargo-quantity').value) || 1;
+        
+        // Проверяем размеры
+        if (length <= 0 || width <= 0 || height <= 0 || weight < 0) {
+          showNotification('Проверьте введенные данные!', 'error');
+          return;
+        }
+        
+        // Проверяем, не превышает ли груз размеры фургона
+        if (length > van.length || width > van.width || height > van.height) {
+          showNotification('Груз превышает размеры фургона! Уменьшите размеры груза.', 'error');
+          return;
+        }
+        
+        // Объем в м³
+        let volume = 0;
+        switch(selectedShape) {
+          case 'rectangle':
+          case 'square':
+          case 'irregular':
+            volume = (length * width * height) / 1000000;
+            break;
+          case 'cylinder':
+            const radius = width / 2;
+            volume = (Math.PI * radius * radius * height) / 1000000;
+            break;
+          case 'sphere':
+            const radiusSphere = length / 2;
+            volume = (4/3 * Math.PI * radiusSphere * radiusSphere * radiusSphere) / 1000000;
+            break;
+        }
+        
+        const weightCategory = getWeightCategory(weight);
+        const color = getWeightColor(weightCategory);
+        
+        let placedCount = 0;
+        
+        for (let i = 0; i < quantity; i++) {
+          const cargoId = Date.now() + Math.random();
+          
+          const cargoData = {
+            id: cargoId,
+            name: name,
+            shape: selectedShape,
+            length: length,
+            width: width,
+            height: height,
+            volume: volume,
+            weight: weight,
+            weightCategory: weightCategory,
+            fragile: fragile,
+            color: color,
+            placedOrder: cargoCounter++
+          };
+          
+          // Находим позицию
+          const position = findPositionForCargo(cargoData);
+          
+          if (position && placeCargo(cargoData, position)) {
+            visualCargoList.push(cargoData);
+            placedCount++;
+          } else {
+            break;
+          }
+        }
+        
+        if (placedCount > 0) {
+          updateCargoList();
+          updateStats();
+          updateVanVisualization();
+          
+          if (placedCount < quantity) {
+            showNotification(`Добавлено ${placedCount} из ${quantity} груз(ов). Нет места для остальных.`, 'warning');
+          } else {
+            showNotification(`Добавлено ${placedCount} груз(ов)`, 'success');
+          }
+        } else {
+          showNotification('Нет места для размещения груза!', 'error');
+        }
+      }
+
+      // Обновление списка грузов
+      function updateCargoList() {
+        const cargoListElement = document.getElementById('cargo-list');
+        const countElement = document.querySelector('.cargo-count');
+        
+        if (visualCargoList.length === 0) {
+          cargoListElement.innerHTML = `
+            <div class="empty-list">
+              <i class="fas fa-box-open"></i>
+              <p>Грузы еще не добавлены</p>
+            </div>
+          `;
+          countElement.textContent = '(0)';
+          return;
+        }
+        
+        // Группируем грузы по имени
+        const groupedCargo = {};
+        visualCargoList.forEach(cargo => {
+          if (!groupedCargo[cargo.name]) {
+            groupedCargo[cargo.name] = {
+              count: 0,
+              volume: 0,
+              weight: 0,
+              color: cargo.color,
+              fragile: cargo.fragile,
+              weightCategory: cargo.weightCategory
+            };
+          }
+          groupedCargo[cargo.name].count++;
+          groupedCargo[cargo.name].volume += cargo.volume;
+          groupedCargo[cargo.name].weight += cargo.weight;
+        });
+        
+        let html = '';
+        Object.keys(groupedCargo).forEach(name => {
+          const data = groupedCargo[name];
+          const weightColor = getWeightColor(data.weightCategory);
+          
+          html += `
+            <div class="cargo-item">
+              <div class="cargo-color" style="background-color: ${data.color}">
+                ${data.fragile ? '<div style="position:absolute;top:2px;right:2px;color:#FFC107;font-size:10px;">⚠</div>' : ''}
+              </div>
+              <div class="cargo-info">
+                <div class="cargo-name">
+                  ${name}
+                  ${data.fragile ? '<span class="fragile-badge">Хрупкий</span>' : ''}
+                </div>
+                <div class="cargo-details">
+                  <span class="weight-badge" style="background-color: ${weightColor}"></span>
+                  ${data.count} шт. • ${data.volume.toFixed(2)} м³ • ${data.weight.toFixed(1)} кг
+                </div>
+              </div>
+              <div class="cargo-actions">
+                <button class="btn-small" onclick="removeCargoByName('${name}')" title="Удалить все">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        
+        cargoListElement.innerHTML = html;
+        countElement.textContent = `(${visualCargoList.length})`;
+      }
+
+      // Обновление статистики
+      function updateStats() {
+        if (!selectedVanType) return;
+        
+        const van = vanData[selectedVanType];
+        const vanVolume = (van.length * van.width * van.height) / 1000000; // м³
+        const totalVolume = visualCargoList.reduce((sum, cargo) => sum + cargo.volume, 0);
+        const totalWeight = visualCargoList.reduce((sum, cargo) => sum + cargo.weight, 0);
+        const efficiency = Math.min(100, (totalVolume / vanVolume) * 100);
+        
+        document.getElementById('total-cargo-count').textContent = visualCargoList.length;
+        document.getElementById('total-volume').textContent = totalVolume.toFixed(2) + ' м³';
+        document.getElementById('loaded-volume').textContent = `${totalVolume.toFixed(2)} м³ (${efficiency.toFixed(1)}%)`;
+        document.getElementById('free-volume').textContent = Math.max(0, (vanVolume - totalVolume).toFixed(2)) + ' м³';
+        document.getElementById('efficiency').textContent = efficiency.toFixed(1) + '%';
+        document.getElementById('total-weight').textContent = totalWeight.toFixed(1) + ' кг';
+      }
+
+      // Обновление визуализации фургона
+      function updateVanVisualization() {
+        const vanView = document.getElementById('van-3d-view');
+        
+        if (!selectedVanType) {
+          vanView.innerHTML = `
+            <div class="placeholder-visual">
+              <i class="fas fa-truck-moving"></i>
+              <p>Выберите фургон и добавьте грузы</p>
+            </div>
+          `;
+          return;
+        }
+        
+        const van = vanData[selectedVanType];
+        const vanVolume = (van.length * van.width * van.height) / 1000000;
+        const totalVolume = visualCargoList.reduce((sum, cargo) => sum + cargo.volume, 0);
+        const fillPercentage = Math.min(100, (totalVolume / vanVolume) * 100);
+        
+        // Создаем грузы
+        let cargoHtml = '';
+        visualCargoList.forEach((cargo, index) => {
+          if (cargo.position) {
+            const borderStyle = cargo.position.layer > 0 ? '2px solid #333' : '1px solid rgba(0,0,0,0.1)';
+            const borderRadius = cargo.shape === 'sphere' ? '50%' : 
+                                cargo.shape === 'cylinder' ? '5px' : '3px';
+            
+            // Для хрупких грузов добавляем специальную рамку
+            const fragileBorder = cargo.fragile ? '2px dashed #FFC107' : 'none';
+            
+            cargoHtml += `
+              <div class="cargo-visual ${cargo.position.layer > 0 ? 'cargo-stacked' : ''}" 
+                   style="background-color: ${cargo.color}; 
+                          left: ${cargo.position.left}%; 
+                          top: ${cargo.position.top}%;
+                          width: ${cargo.position.width}%; 
+                          height: ${cargo.position.height}%;
+                          border-radius: ${borderRadius};
+                          border: ${borderStyle};
+                          outline: ${fragileBorder};
+                          z-index: ${cargo.position.zIndex};"
+                   title="${cargo.name}
+Вес: ${cargo.weight} кг (${cargo.weightCategory})
+${cargo.fragile ? 'ХРУПКИЙ - сверху нельзя ставить грузы\n' : ''}Объем: ${cargo.volume.toFixed(2)} м³
+Размеры: ${cargo.length}×${cargo.width}×${cargo.height} см
+Слой: ${cargo.position.layer + 1}">
+                <div class="cargo-label">${cargo.placedOrder}</div>
+                ${cargo.fragile ? '<div class="cargo-fragile-icon">⚠</div>' : ''}
+              </div>
+            `;
+          }
+        });
+        
+        // Создаем сетку
+        const gridRows = Math.ceil(van.length / cellSize);
+        const gridCols = Math.ceil(van.width / cellSize);
+        
+        let gridHtml = '<div class="van-grid" style="';
+        gridHtml += `grid-template-columns: repeat(${gridCols}, 1fr);`;
+        gridHtml += `grid-template-rows: repeat(${gridRows}, 1fr);`;
+        gridHtml += '">';
+        for (let i = 0; i < gridRows * gridCols; i++) {
+          gridHtml += '<div class="grid-cell"></div>';
+        }
+        gridHtml += '</div>';
+        
+        // Создаем слои
+        let layersHtml = '<div class="cargo-layers">';
+        for (let i = 0; i < van.maxLayers; i++) {
+          const layerColor = i === 0 ? '#E0E0E0' : 
+                           i === 1 ? '#BDBDBD' : 
+                           i === 2 ? '#9E9E9E' : 
+                           i === 3 ? '#757575' : '#616161';
+          layersHtml += `<div class="layer-indicator" style="background-color: ${layerColor}" title="Слой ${i+1}"></div>`;
+        }
+        layersHtml += '</div>';
+        
+        vanView.innerHTML = `
+          <div class="van-outline" style="border-color: ${van.color}">
+            ${gridHtml}
+            ${cargoHtml}
+          </div>
+          <div class="van-label">
+            <div class="van-name">${van.name}</div>
+            <div class="van-fill-text">Заполнено на ${fillPercentage.toFixed(1)}% (${gridRows}×${gridCols} ячеек)</div>
+            ${layersHtml}
+          </div>
+        `;
+      }
+
+      // Удаление груза по имени
+      function removeCargoByName(name) {
+        if (!confirm(`Удалить все грузы "${name}"?`)) return;
+        
+        // Удаляем из списка
+        const removedIds = visualCargoList
+          .filter(cargo => cargo.name === name)
+          .map(cargo => cargo.id);
+        
+        visualCargoList = visualCargoList.filter(cargo => cargo.name !== name);
+        
+        // Освобождаем позиции
+        removedIds.forEach(id => {
+          for (let layer in cargoPositions) {
+            for (let row in cargoPositions[layer]) {
+              for (let col in cargoPositions[layer][row]) {
+                if (cargoPositions[layer][row][col] === id) {
+                  cargoPositions[layer][row][col] = null;
+                }
+              }
+            }
+          }
+        });
+        
+        updateCargoList();
+        updateStats();
+        updateVanVisualization();
+        showNotification(`Груз "${name}" удален`, 'warning');
+      }
+
+      // Очистка всех грузов
+      function clearAllCargo() {
+        if (visualCargoList.length === 0) return;
+        
+        if (confirm('Удалить все грузы?')) {
+          visualCargoList = [];
+          
+          // Сбрасываем все позиции
+          if (selectedVanType) {
+            const van = vanData[selectedVanType];
+            initCargoPositions(van);
+          }
+          
+          cargoCounter = 1;
+          updateCargoList();
+          updateStats();
+          updateVanVisualization();
+          showNotification('Все грузы удалены', 'warning');
+        }
+      }
+
+      // Оптимизация загрузки
+      function calculateOptimization() {
+        if (!selectedVanType) {
+          showNotification('Сначала выберите фургон!', 'error');
+          return;
+        }
+        
+        if (visualCargoList.length === 0) {
+          showNotification('Добавьте хотя бы один груз!', 'error');
+          return;
+        }
+        
+        const van = vanData[selectedVanType];
+        const vanVolume = (van.length * van.width * van.height) / 1000000;
+        const totalVolume = visualCargoList.reduce((sum, cargo) => sum + cargo.volume, 0);
+        const totalWeight = visualCargoList.reduce((sum, cargo) => sum + cargo.weight, 0);
+        const efficiency = Math.min(100, (totalVolume / vanVolume) * 100);
+        
+        // Анализ распределения грузов
+        const heavyCount = visualCargoList.filter(c => c.weightCategory === 'heavy').length;
+        const mediumCount = visualCargoList.filter(c => c.weightCategory === 'medium').length;
+        const lightCount = visualCargoList.filter(c => c.weightCategory === 'light').length;
+        const fragileCount = visualCargoList.filter(c => c.fragile).length;
+        const irregularCount = visualCargoList.filter(c => c.shape === 'irregular').length;
+        
+        let message = `Эффективность загрузки: ${efficiency.toFixed(1)}%\n`;
+        message += `Общий вес: ${totalWeight.toFixed(1)} кг\n`;
+        message += `Грузов: ${visualCargoList.length} (Тяжелых: ${heavyCount}, Средних: ${mediumCount}, Легких: ${lightCount})\n`;
+        message += `Хрупких грузов: ${fragileCount}\n`;
+        message += `Нестандартных грузов: ${irregularCount}`;
+        
+        let type = 'success';
+        
+        // Проверка правильности размещения хрупких грузов
+        let fragileWarning = '';
+        if (fragileCount > 0) {
+          // Проверяем, нет ли грузов на хрупких
+          for (let cargo of visualCargoList) {
+            if (cargo.fragile && cargo.position && cargo.position.layer > 0) {
+              // Проверяем, есть ли что-то над этим хрупким грузом
+              const van = vanData[selectedVanType];
+              const gridRows = Math.ceil(van.length / cellSize);
+              const gridCols = Math.ceil(van.width / cellSize);
+              
+              // Находим позиции этого груза
+              const startRow = Math.floor((100 - cargo.position.top - cargo.position.height) * gridRows / 100);
+              const startCol = Math.floor(cargo.position.left * gridCols / 100);
+              const rowsNeeded = Math.floor(cargo.position.height * gridRows / 100);
+              const colsNeeded = Math.floor(cargo.position.width * gridCols / 100);
+              
+              // Проверяем слои выше
+              for (let layer = cargo.position.layer + 1; layer < van.maxLayers; layer++) {
+                for (let r = startRow; r < startRow + rowsNeeded; r++) {
+                  for (let c = startCol; c < startCol + colsNeeded; c++) {
+                    if (cargoPositions[layer] && cargoPositions[layer][r] && cargoPositions[layer][r][c]) {
+                      fragileWarning = '\n\nВНИМАНИЕ: На хрупкий груз поставлен другой груз!';
+                      type = 'warning';
+                      break;
+                    }
+                  }
+                  if (fragileWarning) break;
+                }
+                if (fragileWarning) break;
+              }
+            }
+          }
+        }
+        
+        if (efficiency > 90) {
+          message += '\n\nОтличная загрузка! Максимально эффективное использование пространства.' + fragileWarning;
+        } else if (efficiency > 70) {
+          message += '\n\nХорошая загрузка! Можно добавить еще грузов.' + fragileWarning;
+        } else if (efficiency > 40) {
+          message += '\n\nСредняя загрузка. Есть возможность оптимизации.' + fragileWarning;
+          type = 'warning';
+        } else {
+          message += '\n\nНизкая эффективность. Рекомендуется перераспределить грузы.' + fragileWarning;
+          type = 'warning';
+        }
+        
+        showNotification(message, type);
+      }
+
+      // Сброс калькулятора
+      function resetVisualCalculator() {
+        selectedVanType = null;
+        visualCargoList = [];
+        cargoPositions = {};
+        cargoCounter = 1;
+        selectedShape = 'rectangle';
+        
+        document.querySelectorAll('.van-option').forEach(option => {
+          option.classList.remove('selected');
+        });
+        
+        document.querySelectorAll('.shape-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        document.querySelector('.shape-btn[data-shape="rectangle"]').classList.add('active');
+        
+        document.getElementById('current-van-type').textContent = 'Не выбран';
+        document.getElementById('current-van-dimensions').textContent = '0×0×0 м';
+        document.getElementById('current-van-volume').textContent = '0 м³';
+        document.getElementById('loaded-volume').textContent = '0 м³ (0%)';
+        document.getElementById('free-volume').textContent = '0 м³';
+        document.getElementById('total-weight').textContent = '0 кг';
+        
+        // Сброс полей ввода
+        document.getElementById('cargo-name').value = 'Коробка';
+        document.getElementById('cargo-length').value = '60';
+        document.getElementById('cargo-width').value = '40';
+        document.getElementById('cargo-height').value = '50';
+        document.getElementById('cargo-weight').value = '5';
+        document.getElementById('cargo-fragile').checked = false;
+        document.getElementById('cargo-quantity').value = '1';
+        
+        updateWeightIndicator();
+        updateCargoList();
+        updateStats();
+        updateVanVisualization();
+      }
+    </script>
+    
+  </body>
+</html>

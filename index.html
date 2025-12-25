@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ФургонПространство</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  </head>
+  <body>
+    <!-- Шапка -->
+    <header>
+      <div class="container">
+        <div class="header-top">
+          <div class="logo">
+            <i class="fas fa-truck-moving logo-icon"></i>
+            <div class="logo-text">ФургонПространство</div>
+          </div>
+
+          <ul class="nav-menu">
+            <li><a href="#"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="#services"><i class="fas fa-concierge-bell"></i> Услуги</a></li>
+            <li><a href="#calculator"><i class="fas fa-calculator"></i> Калькулятор</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> О нас</a></li>
+            <li><a href="#contacts"><i class="fas fa-address-book"></i> Контакты</a></li>
+          </ul>
+
+          <div class="header-actions">
+            <a href="#" class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">2</span>
+            </a>
+            <a href="#" class="btn" id="open-login-btn">
+              <i class="fas fa-sign-in-alt"></i> Войти
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Баннер -->
+    <section class="banner">
+      <div class="container">
+        <h1><i class="fas fa-boxes"></i> Оптимизация грузов внутри фургонного пространства</h1>
+        <p><i class="fas fa-check-circle"></i> Максимально эффективное использование пространства вашего фургона для перевозки грузов любой сложности</p>
+        <a href="#" class="btn">
+          <i class="fas fa-calculator"></i> Рассчитать стоимость
+        </a>
+      </div>
+    </section>
+
+    <!-- Секция услуг -->
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="section-title"><i class="fas fa-concierge-bell"></i> Наши услуги</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-boxes-stacked"></i>
+            </div>
+            <div class="service-content">
+              <h3 class="service-title">Оптимизация загрузки</h3>
+              <p class="service-description"><i class="fas fa-check"></i> Профессиональная укладка грузов для максимального использования пространства</p>
+              <div class="service-features">
+                <span><i class="fas fa-ruler-combined"></i> Точный расчет</span>
+                <span><i class="fas fa-layer-group"></i> Многослойность</span>
+                <span><i class="fas fa-clock"></i> Быстро</span>
+              </div>
+              <div class="service-price">
+                <i class="fas fa-tag"></i> от 5 000 руб.
+              </div>
+              <a href="#" class="btn">
+                <i class="fas fa-shopping-cart"></i> Заказать
+              </a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-anchor"></i>
+            </div>
+            <div class="service-content">
+              <h3 class="service-title">Системы крепления</h3>
+              <p class="service-description"><i class="fas fa-check"></i> Установка профессиональных систем крепления грузов любого типа</p>
+              <div class="service-features">
+                <span><i class="fas fa-shield-alt"></i> Безопасность</span>
+                <span><i class="fas fa-tools"></i> Надежность</span>
+                <span><i class="fas fa-cogs"></i> Качество</span>
+              </div>
+              <div class="service-price">
+                <i class="fas fa-tag"></i> от 8 000 руб.
+              </div>
+              <a href="#" class="btn">
+                <i class="fas fa-shopping-cart"></i> Заказать
+              </a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-truck"></i>
+            </div>
+            <div class="service-content">
+              <h3 class="service-title">Планировка фургона</h3>
+              <p class="service-description"><i class="fas fa-check"></i> Индивидуальная планировка фургона под ваши конкретные нужды</p>
+              <div class="service-features">
+                <span><i class="fas fa-pencil-ruler"></i> Индивидуально</span>
+                <span><i class="fas fa-lightbulb"></i> Креативно</span>
+                <span><i class="fas fa-chart-line"></i> Эффективно</span>
+              </div>
+              <div class="service-price">
+                <i class="fas fa-tag"></i> от 12 000 руб.
+              </div>
+              <a href="#" class="btn">
+                <i class="fas fa-shopping-cart"></i> Заказать
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция преимуществ -->
+    <section class="advantages" id="about">
+      <div class="container">
+        <h2 class="section-title"><i class="fas fa-star"></i> Наши преимущества</h2>
+        <div class="advantages-grid">
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-ruler-combined"></i>
+            </div>
+            <h3 class="advantage-title">Точный расчет</h3>
+            <p class="advantage-description">Точный расчет использования пространства с помощью современных технологий</p>
+          </div>
+
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="advantage-title">Безопасность</h3>
+            <p class="advantage-description">Гарантия безопасности груза во время транспортировки</p>
+          </div>
+
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3 class="advantage-title">Экономия времени</h3>
+            <p class="advantage-description">Сокращение времени погрузки и разгрузки до 40%</p>
+          </div>
+
+          <div class="advantage-card">
+            <div class="advantage-icon">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <h3 class="advantage-title">Экономия средств</h3>
+            <p class="advantage-description">Снижение расходов на транспортировку за счет оптимизации</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция калькулятора -->
+    <section class="calculator" id="calculator">
+      <div class="container">
+        <h2 class="section-title"><i class="fas fa-calculator"></i> Калькулятор загрузки</h2>
+        <div class="calculator-container">
+          <h3 class="calculator-title"><i class="fas fa-cube"></i> Рассчитайте оптимальную загрузку вашего фургона</h3>
+          <form id="calculator-form">
+            <div class="form-group">
+              <label for="van-type"><i class="fas fa-truck"></i> Тип фургона:</label>
+              <select id="van-type" class="form-control">
+                <option value="small"><i class="fas fa-car"></i> Маленький (багажник автомобиля)</option>
+                <option value="medium"><i class="fas fa-truck"></i> Средний (фургон 3.6×1.9×1.9 м)</option>
+                <option value="large"><i class="fas fa-truck-moving"></i> Большой (фургон 13.6×2.45×2.7 м)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cargo-type"><i class="fas fa-box"></i> Тип груза:</label>
+              <select id="cargo-type" class="form-control">
+                <option value="standard"><i class="fas fa-cube"></i> Стандартный (коробки, паллеты)</option>
+                <option value="fragile"><i class="fas fa-exclamation-triangle"></i> Хрупкий</option>
+                <option value="irregular"><i class="fas fa-shapes"></i> Нестандартной формы</option>
+                <option value="long"><i class="fas fa-ruler-horizontal"></i> Длинномерный</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cargo-volume"><i class="fas fa-weight-hanging"></i> Объем груза (м³):</label>
+              <input type="number" id="cargo-volume" class="form-control" min="1" max="100" value="10" />
+            </div>
+
+            <button type="button" class="btn" onclick="calculateLoading()">
+              <i class="fas fa-calculator"></i> Рассчитать
+            </button>
+
+            <div class="calculator-result" id="calculator-result">
+              <i class="fas fa-info-circle"></i> Введите данные для расчета
+            </div>
+          </form>
+        </div>
+        
+        <!-- КНОПКА ДЛЯ ОТКРЫТИЯ ВИЗУАЛЬНОГО КАЛЬКУЛЯТОРА -->
+        <div style="text-align: center; margin-top: 40px;">
+          <button class="btn btn-visual" id="open-visual-calc-btn">
+            <i class="fas fa-eye"></i> Открыть калькулятор с визуализацией
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contacts">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3><i class="fas fa-truck-moving"></i> ФургонПространство</h3>
+            <p><i class="fas fa-calendar-alt"></i> Оптимизация грузов внутри фургонного пространства с 2015 года</p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-vk"></i></a>
+              <a href="#"><i class="fab fa-telegram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3><i class="fas fa-concierge-bell"></i> Услуги</h3>
+            <ul class="footer-links">
+              <li><a href="#"><i class="fas fa-arrow-right"></i> Оптимизация загрузки</a></li>
+              <li><a href="#"><i class="fas fa-arrow-right"></i> Системы крепления</a></li>
+              <li><a href="#"><i class="fas fa-arrow-right"></i> Планировка фургона</a></li>
+              <li><a href="#"><i class="fas fa-arrow-right"></i> Консультации</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3><i class="fas fa-address-book"></i> Контакты</h3>
+            <ul class="footer-links">
+              <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+              <li><i class="fas fa-envelope"></i> info@furgonprostranstvo.ru</li>
+              <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Транспортная, 15</li>
+              <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-18:00</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p><i class="far fa-copyright"></i> 2023 ФургонПространство. Все права защищены.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ -->
+    <div class="modal-overlay" id="auth-modal">
+      <div class="modal-window">
+        <span class="close-modal">&times;</span>
+        
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="switchTab('login')">
+            <i class="fas fa-sign-in-alt"></i> Вход
+          </div>
+          <div class="auth-tab" onclick="switchTab('register')">
+            <i class="fas fa-user-plus"></i> Регистрация
+          </div>
+        </div>
+    
+        <form id="login-form" class="auth-form active">
+          <h3><i class="fas fa-user-circle"></i> С возвращением!</h3>
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Логин или Email</label>
+            <input type="text" class="form-control" placeholder="Введите логин">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Пароль</label>
+            <input type="password" class="form-control" placeholder="Введите пароль">
+          </div>
+          <button type="submit" class="btn full-width">
+            <i class="fas fa-sign-in-alt"></i> Войти
+          </button>
+          <div class="auth-links">
+            <a href="#"><i class="fas fa-key"></i> Забыли пароль?</a>
+          </div>
+        </form>
+    
+        <form id="register-form" class="auth-form">
+          <h3><i class="fas fa-user-plus"></i> Создание аккаунта</h3>
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Придумайте логин</label>
+            <input type="text" class="form-control" placeholder="Ваш логин">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" class="form-control" placeholder="Ваш email">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Пароль</label>
+            <input type="password" class="form-control" placeholder="Придумайте пароль">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Подтвердите пароль</label>
+            <input type="password" class="form-control" placeholder="Повторите пароль">
+          </div>
+          <button type="submit" class="btn full-width">
+            <i class="fas fa-user-plus"></i> Зарегистрироваться
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВИЗУАЛЬНОГО КАЛЬКУЛЯТОРА -->
+    <div class="modal-overlay" id="visual-calc-modal">
+      <div class="modal-window modal-large">
+        <span class="close-modal" onclick="closeVisualCalc()">&times;</span>
+        
+        <div class="visual-calc-header">
+          <h2><i class="fas fa-cube"></i> Калькулятор загрузки с визуализацией</h2>
+          <p><i class="fas fa-info-circle"></i> Добавляйте грузы и оптимизируйте загрузку вашего фургона</p>
+        </div>
+        
+        <div class="visual-calc-container">
+          <div class="calc-controls">
+            <div class="van-selection">
+              <h3><i class="fas fa-truck"></i> Выберите фургон</h3>
+              <div class="van-options">
+                <div class="van-option" data-size="small" onclick="selectVan('small')">
+                  <div class="van-icon">
+                    <i class="fas fa-car"></i>
+                  </div>
+                  <div class="van-info">
+                    <strong><i class="fas fa-check-circle"></i> Маленький</strong>
+                    <span><i class="fas fa-info-circle"></i> Багажник автомобиля</span>
+                  </div>
+                </div>
+                
+                <div class="van-option" data-size="medium" onclick="selectVan('medium')">
+                  <div class="van-icon">
+                    <i class="fas fa-truck"></i>
+                  </div>
+                  <div class="van-info">
+                    <strong><i class="fas fa-check-circle"></i> Средний</strong>
+                    <span><i class="fas fa-info-circle"></i> Фургон 3.6×1.9×1.9 м</span>
+                  </div>
+                </div>
+                
+                <div class="van-option" data-size="large" onclick="selectVan('large')">
+                  <div class="van-icon">
+                    <i class="fas fa-truck-moving"></i>
+                  </div>
+                  <div class="van-info">
+                    <strong><i class="fas fa-check-circle"></i> Большой</strong>
+                    <span><i class="fas fa-info-circle"></i> Фургон 13.6×2.45×2.7 м</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="add-cargo-section">
+              <h3><i class="fas fa-box"></i> Добавить груз</h3>
+              
+              <div class="shape-selector">
+                <button class="shape-btn active" data-shape="rectangle" onclick="selectShape('rectangle')">
+                  <i class="fas fa-square-full"></i> Прямоугольник
+                </button>
+                <button class="shape-btn" data-shape="square" onclick="selectShape('square')">
+                  <i class="fas fa-square"></i> Квадрат
+                </button>
+                <button class="shape-btn" data-shape="cylinder" onclick="selectShape('cylinder')">
+                  <i class="fas fa-circle"></i> Цилиндр
+                </button>
+                <button class="shape-btn" data-shape="sphere" onclick="selectShape('sphere')">
+                  <i class="fas fa-basketball-ball"></i> Шар
+                </button>
+                <button class="shape-btn" data-shape="irregular" onclick="selectShape('irregular')">
+                  <i class="fas fa-shapes"></i> Нестандартный
+                </button>
+              </div>
+              
+              <div class="cargo-properties">
+                <div class="form-group">
+                  <label><i class="fas fa-tag"></i> Название груза</label>
+                  <input type="text" id="cargo-name" class="form-control" placeholder="Коробка, паллет и т.д." value="Коробка">
+                </div>
+                
+                <div class="dimensions-inputs">
+                  <div class="dimension-input">
+                    <label><i class="fas fa-ruler-vertical"></i> Длина (см)</label>
+                    <input type="number" id="cargo-length" class="form-control" min="1" max="2000" value="60" oninput="validateDimensions()">
+                  </div>
+                  
+                  <div class="dimension-input">
+                    <label><i class="fas fa-ruler-horizontal"></i> Ширина (см)</label>
+                    <input type="number" id="cargo-width" class="form-control" min="1" max="2000" value="40" oninput="validateDimensions()">
+                  </div>
+                  
+                  <div class="dimension-input">
+                    <label><i class="fas fa-arrows-alt-v"></i> Высота (см)</label>
+                    <input type="number" id="cargo-height" class="form-control" min="1" max="2000" value="50" oninput="validateDimensions()">
+                  </div>
+                </div>
+                
+                <div class="property-row">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="cargo-fragile">
+                    <i class="fas fa-exclamation-triangle" style="color: #FFC107;"></i> Хрупкий
+                  </label>
+                  
+                  <div class="weight-input">
+                    <label><i class="fas fa-weight-hanging"></i> Вес (кг)</label>
+                    <input type="number" id="cargo-weight" class="form-control" min="0" max="1000" value="5" oninput="updateWeightIndicator()">
+                    <span id="weight-indicator" class="weight-indicator weight-light"></span>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label><i class="fas fa-layer-group"></i> Количество</label>
+                  <input type="number" id="cargo-quantity" class="form-control" min="1" max="100" value="1">
+                </div>
+              </div>
+              
+              <button class="btn btn-add" onclick="addCargo()">
+                <i class="fas fa-plus-circle"></i> Добавить груз
+              </button>
+            </div>
+            
+            <div class="van-info-card">
+              <h3><i class="fas fa-info-circle"></i> Информация о фургоне</h3>
+              <div class="info-item">
+                <span><i class="fas fa-truck"></i> Тип:</span>
+                <span id="current-van-type">Не выбран</span>
+              </div>
+              <div class="info-item">
+                <span><i class="fas fa-ruler-combined"></i> Размеры:</span>
+                <span id="current-van-dimensions">0×0×0 м</span>
+              </div>
+              <div class="info-item">
+                <span><i class="fas fa-arrows-alt"></i> Объем:</span>
+                <span id="current-van-volume">0 м³</span>
+              </div>
+              <div class="info-item">
+                <span><i class="fas fa-box"></i> Загружено:</span>
+                <span id="loaded-volume">0 м³ (0%)</span>
+              </div>
+              <div class="info-item">
+                <span><i class="fas fa-arrows-alt-h"></i> Свободно:</span>
+                <span id="free-volume">0 м³</span>
+              </div>
+              <div class="info-item">
+                <span><i class="fas fa-weight-hanging"></i> Общий вес:</span>
+                <span id="total-weight">0 кг</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="calc-visualization">
+            <div class="van-visualization">
+              <div class="van-3d-view" id="van-3d-view">
+                <div class="placeholder-visual">
+                  <i class="fas fa-truck-moving"></i>
+                  <p>Выберите фургон и добавьте грузы</p>
+                </div>
+              </div>
+              
+              <div class="visual-stats">
+                <div class="stat-item">
+                  <div class="stat-icon"><i class="fas fa-box"></i></div>
+                  <div class="stat-info">
+                    <div class="stat-value" id="total-cargo-count">0</div>
+                    <div class="stat-label">Грузов</div>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+                  <div class="stat-info">
+                    <div class="stat-value" id="total-volume">0 м³</div>
+                    <div class="stat-label">Общий объем</div>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                  <div class="stat-info">
+                    <div class="stat-value" id="efficiency">0%</div>
+                    <div class="stat-label">Эффективность</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="cargo-list-section">
+              <h3><i class="fas fa-list"></i> Добавленные грузы <span class="cargo-count">(0)</span></h3>
+              <div class="cargo-list" id="cargo-list">
+                <div class="empty-list">
+                  <i class="fas fa-box-open"></i>
+                  <p>Грузы еще не добавлены</p>
+                </div>
+              </div>
+              
+              <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="clearAllCargo()">
+                  <i class="fas fa-trash-alt"></i> Очистить все
+                </button>
+                <button class="btn btn-primary" onclick="calculateOptimization()">
+                  <i class="fas fa-calculator"></i> Оптимизировать загрузку
+                </button>
+                <button class="btn btn-warning" onclick="checkStability()">
+                  <i class="fas fa-balance-scale"></i> Проверить устойчивость
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
